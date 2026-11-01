@@ -197,4 +197,4 @@ All included licenses are **compatible** with GPL v3:
 
 **Last Updated:** February 13, 2026  
 **License Version:** GPL-3.0-or-later  
-**Moodle Version:** 5.2.1+
+**Moodle Version:** 5.2.1

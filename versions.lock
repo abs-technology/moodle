@@ -1,10 +1,13 @@
 # versions.lock — pinned build manifest (moodle-core-5-2-1-plus)
 # Single source of truth. Change here, then rebuild.
 
-MOODLE_VERSION := 5.2.1+
+MOODLE_VERSION := 5.2.1
 MOODLE_RELEASE_PREFIX := 5.2.1
 MOODLE_STABLE_BRANCH := stable502
-MOODLE_DOWNLOAD_URL := https://download.moodle.org/download.php/direct/stable502/moodle-latest-502.tgz
+# Freeze 5.2.1. moodle-latest-502.tgz now unpacks 5.2.4+.
+MOODLE_DOWNLOAD_URL := https://packaging.moodle.org/stable502/moodle-5.2.1.tgz
 MOODLE_LAYOUT := 5
 PHP_VERSION := 8.4
-DOCKER_TAG := 5.2.1-plus-r1
+# Sury php8.4 slot. 8.4.27 fixes CVE-2026-109618 and CVE-2026-109619.
+PHP_RELEASE := 8.4.27
+DOCKER_TAG := 5.2.1-plus-r2

@@ -12,7 +12,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/Moodle-5.2.1-orange?style=for-the-badge&logo=moodle&logoColor=white" alt="Moodle Version"/>
-  <img src="https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP Version"/>
+  <img src="https://img.shields.io/badge/PHP-8.4.27-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP Version"/>
   <img src="https://img.shields.io/badge/MariaDB-11.7.2-003545?style=for-the-badge&logo=mariadb&logoColor=white" alt="MariaDB Version"/>
   <img src="https://img.shields.io/badge/License-GPL_v3-blue.svg?style=for-the-badge" alt="License"/>
 </p>
@@ -121,7 +121,7 @@ docker compose up -d
 
 **Latest Technology Stack**
 - 🚀 **Moodle 5.2.1** - Latest features
-- 🐘 **PHP 8.4** - Performance boost
+- 🐘 **PHP 8.4.27** - Performance boost; pins CVE-2026-109618 / CVE-2026-109619
 - 🗄️ **MariaDB 11.7.2** - Optimized database
 - 🔒 **Security Hardened** - Non-root execution
 - ⚡ **OPcache Enabled** - 3x faster performance
