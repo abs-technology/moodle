@@ -25,6 +25,7 @@ traefik/                        # any name; see the note on project names below
 ├── .env                        # you create this; chmod 600
 ├── .env.example
 ├── change-domain.sh            # move a live site to another domain/certificate
+├── enable-own-cert.sh          # put a running IP-direct site behind Traefik with your cert
 ├── certs/                      # own certificate only: cert.pem + key.pem
 ├── dynamic/
 │   └── tls.yml.example         # own certificate only: copy to tls.yml
@@ -169,6 +170,14 @@ sudo ./change-domain.sh --domain lms.example.com --letsencrypt
 ```
 
 On an IP-direct host (`make apply-ip`) the same script starts Traefik first.
+`enable-own-cert.sh` is the wrapper for that case when the certificate is already on the host:
+
+```bash
+sudo ./enable-own-cert.sh --domain lms.example.com \
+    --cert /tmp/fullchain.pem --key /tmp/privkey.pem
+```
+
+It keeps the running Moodle and MariaDB images, then calls `change-domain.sh`.
 `--nip` is the no-DNS path: Let's Encrypt on `<name>.<public-ip>.nip.io`.
 
 ```bash
