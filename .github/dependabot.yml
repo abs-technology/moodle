@@ -13,4 +13,4 @@ updates:
       interval: weekly
     ignore:
       - dependency-name: "mariadb"
-        versions: [">11.8.9"]
+        versions: [">11.8.10"]

@@ -2,24 +2,26 @@
 # Single source of truth. Change here, then rebuild.
 # Future deploys only. Live VMs keep the image they were created with.
 
-MOODLE_VERSION := 5.3.0
-MOODLE_RELEASE_PREFIX := 5.3
+MOODLE_VERSION := 5.3.2
+MOODLE_RELEASE_PREFIX := 5.3.2
 MOODLE_STABLE_BRANCH := stable503
-MOODLE_DOWNLOAD_URL := https://packaging.moodle.org/stable503/moodle-5.3.tgz
+MOODLE_DOWNLOAD_URL := https://packaging.moodle.org/stable503/moodle-5.3.2.tgz
 MOODLE_LAYOUT := 5
 PHP_VERSION := 8.4
-# Sury php8.4 slot. 8.4.27 fixes CVE-2026-109618 and CVE-2026-109619.
-PHP_RELEASE := 8.4.27
-# Client binaries are copied from mariadb:11.8.9. Do not apt-install Debian's mariadb.
+# Sury php8.4 slot. 8.4.29 is the 17 Dec 2026 security release.
+# 8.4.28 fixed CVE-2026-115560. 8.4.29 fixes CVE-2026-128988, CVE-2026-151070,
+# CVE-2026-150630, CVE-2026-151113 and CVE-2026-150691.
+PHP_RELEASE := 8.4.29
+# Client binaries are copied from mariadb:11.8.10. Do not apt-install Debian's mariadb.
 # Debian's tracker has no fixed trixie package for CVE-2026-92262 and CVE-2026-85746.
-MARIADB_CLIENT := 11.8.9
-MARIADB_IMAGE := mariadb:11.8.9
-MARIADB_IMAGE_DIGEST := sha256:f16d7a344413e519dff518f27bdb221388f84b0d274c97c4fb5f2cb0dc1b34fa
+MARIADB_CLIENT := 11.8.10
+MARIADB_IMAGE := mariadb:11.8.10
+MARIADB_IMAGE_DIGEST := sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
 BASE_IMAGE := debian:13-slim
-BASE_IMAGE_DIGEST := sha256:62bd423aeee912639ca8ee681c2b762cb3e25137e0a92b20be455898a9f034ad
-MOODLE_TGZ_SHA256 := 7e5edf110555956571f40e42acffde0eb23681ebebd212a2fec0fe7d795dd511
+BASE_IMAGE_DIGEST := sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747
+MOODLE_TGZ_SHA256 := 69ba3599264548129277efa3cc1a728c866d05e6ed67d810b4c04f2986b6d9ce
 COMPOSER_VERSION := 2.8.12
 COMPOSER_SHA256 := f446ea719708bb85fcbf4ef18def5d0515f1f9b4d703f6d820c9c1656e10a2f2
 # packages.sury.org/php/apt.gpg — pin so a key swap fails the build.
 SURY_PHP_GPG_SHA256 := b486fd5488185c4c46467960fa69c53d5085fec492cf76b9eaf3db33561c9d7c
-DOCKER_TAG := 5.3.0-r5
+DOCKER_TAG := 5.3.2

@@ -1,7 +1,7 @@
 # Security exceptions — Docker Scout
 
 Image: `abstechnology/moodle-standard`  
-Line: Moodle **5.3.0** on `debian:13-slim` (`BASE_IMAGE_DIGEST` in [`versions.lock`](../versions.lock)).
+Line: Moodle **5.3.2** on `debian:13-slim` (`BASE_IMAGE_DIGEST` in [`versions.lock`](../versions.lock)).
 
 ## How to read Scout
 
@@ -27,9 +27,9 @@ Gate policy IDs (copyleft omitted on purpose):
 
 Debian 13 still ships MariaDB **11.8.6**. Upstream fixed both CVEs in **11.8.9**. Debian's tracker has no fixed trixie version, so Scout marks every `pkg:deb/debian/mariadb` package vulnerable, including a rebuilt `1:11.8.9+maria~deb13`.
 
-This image does **not** apt-install Debian's mariadb. It copies `mariadb` and `mariadb-dump` from `mariadb:11.8.9` (digest in `versions.lock`). Those two CVEs are server bugs. The binaries are the 11.8.9 client. They are not registered as a Debian package, so Scout does not attribute `debian/mariadb` to the image.
+This image does **not** apt-install Debian's mariadb. It copies `mariadb` and `mariadb-dump` from `mariadb:11.8.10` (digest in `versions.lock`). Those two CVEs are server bugs. The binaries are the 11.8.10 client. They are not registered as a Debian package, so Scout does not attribute `debian/mariadb` to the image.
 
-That is an SBOM choice, not a version lie. The client version is asserted at build (`from 11.8.9-MariaDB`).
+That is an SBOM choice, not a version lie. The client version is asserted at build (`from 11.8.10-MariaDB`).
 
 ## Bookworm lines (5.2.3, 4.5, 4.3.12) — Apache and libtiff
 
@@ -43,9 +43,10 @@ Say this in a review: the **binaries** are the upstream fixes; the **distro pack
 
 ## PHP
 
-- 5.3 / 5.2: PHP **8.4.27** (CVE-2026-109618, CVE-2026-109619).
+- 5.3: PHP **8.4.29** (CVE-2026-128988, CVE-2026-151070, CVE-2026-150630, CVE-2026-151113, CVE-2026-150691). CVE-2026-115560 was fixed in 8.4.28.
+- 5.2: PHP **8.4.27** (CVE-2026-109618, CVE-2026-109619) until that line is rebuilt.
 - 4.3.12: PHP **8.2.35** (same two CVEs). Moodle 4.3 does not run 8.3 or 8.4.
-- `session.upload_progress.enabled=0` until PHP ships CVE-2026-115560.
+- `session.upload_progress.enabled=0` stays off. Moodle does not need upload progress.
 
 ## Attestations and Marketplace Go CVEs
 

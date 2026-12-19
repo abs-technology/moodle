@@ -30,7 +30,7 @@ docker scout cves --only-severity critical --platform linux/arm64 registry://abs
 
 Published tags are immutable.
 
-1. Point compose, Helm, or Terraform at the previous tag (`5.3.0-r4` if `5.3.0-r5` is bad).
+1. Point compose, Helm, or Terraform at the previous tag (`5.3.0-r5` if `5.3.2` is bad).
 2. Do not delete the bad Hub tag. Write the reason on the GitHub Release.
 3. Ship a new `rN` with the fix.
 
@@ -44,5 +44,5 @@ Published tags are immutable.
 ## Smoke
 
 ```bash
-./scripts/smoke-image.sh abstechnology/moodle-standard:5.3.0-r5
+./scripts/smoke-image.sh abstechnology/moodle-standard:5.3.2
 ```

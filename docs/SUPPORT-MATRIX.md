@@ -4,7 +4,7 @@ Pins for the current checkout are in [`versions.lock`](../versions.lock). This t
 
 | Line | Git branch | Current image | PHP | Base | CVE line | Status |
 |------|------------|---------------|-----|------|----------|--------|
-| Moodle 5.3 | `moodle-core-5-3` / `main` | `abstechnology/moodle-standard:5.3.0-r5` | 8.4.27 | debian:13-slim | Current. New criticals are patched here first. | Supported |
+| Moodle 5.3 | `moodle-core-5-3` / `main` | `abstechnology/moodle-standard:5.3.2` | 8.4.29 | debian:13-slim | Current. New criticals are patched here first. | Supported |
 | Moodle 5.2.3 | `moodle-core-5-2-3` | `abstechnology/moodle-standard:5.2.3-r3` | 8.4.27 | debian:12-slim | Same PHP and client fixes as 5.3, on Bookworm. | Supported |
 | Moodle 4.5.15 | `moodle-core-4-5-15` | `abstechnology/moodle-standard:4.5.15-r1` | 8.2.35 | debian:12-slim | Bookworm overlay. New revisions follow the 5.3 process. | Maintenance |
 | Moodle 4.3.12 | `moodle-core-4-3-12` | `abstechnology/moodle-standard:4.3.12-r1` | 8.2.35 | debian:12-slim | PHP 8.2.35 and the Bookworm overlay. Moodle 4.3 does not run PHP 8.3+. | Maintenance |
