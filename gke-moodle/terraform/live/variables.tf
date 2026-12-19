@@ -129,7 +129,7 @@ variable "moodle_image_repository" {
 
 variable "moodle_image_tag" {
   type    = string
-  default = "5.3.0"
+  default = "5.3.2"
 }
 
 variable "moodle_admin_email" {

@@ -1,12 +1,13 @@
-ARG BASE_IMAGE=debian:13-slim@sha256:62bd423aeee912639ca8ee681c2b762cb3e25137e0a92b20be455898a9f034ad
+ARG BASE_IMAGE=debian:13-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747
+ARG MARIADB_IMAGE=mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8
 FROM ${BASE_IMAGE} AS base
 
-ARG MOODLE_VERSION=5.3.0
-ARG MOODLE_RELEASE_PREFIX=5.3
-ARG MOODLE_DOWNLOAD_URL=https://packaging.moodle.org/stable503/moodle-5.3.tgz
-ARG MOODLE_TGZ_SHA256=7e5edf110555956571f40e42acffde0eb23681ebebd212a2fec0fe7d795dd511
+ARG MOODLE_VERSION=5.3.2
+ARG MOODLE_RELEASE_PREFIX=5.3.2
+ARG MOODLE_DOWNLOAD_URL=https://packaging.moodle.org/stable503/moodle-5.3.2.tgz
+ARG MOODLE_TGZ_SHA256=69ba3599264548129277efa3cc1a728c866d05e6ed67d810b4c04f2986b6d9ce
 ARG PHP_VERSION=8.4
-ARG PHP_RELEASE=8.4.27
+ARG PHP_RELEASE=8.4.29
 ARG COMPOSER_VERSION=2.8.12
 ARG COMPOSER_SHA256=f446ea719708bb85fcbf4ef18def5d0515f1f9b4d703f6d820c9c1656e10a2f2
 ARG SURY_PHP_GPG_SHA256=b486fd5488185c4c46467960fa69c53d5085fec492cf76b9eaf3db33561c9d7c
@@ -210,9 +211,9 @@ RUN cd /opt/moodle-source \
 
 # Client binaries from the official server image. Debian's mariadb packages stay
 # flagged by Scout for CVE-2026-92262 and CVE-2026-85746 (no fixed trixie version),
-# including 11.8.9 from dlm.mariadb.com. These two binaries are the 11.8.9 client
+# including 11.8.9 from dlm.mariadb.com. These two binaries are the 11.8.10 client
 # and are not registered as a Debian package. SQL still goes through PHP mysqli.
-ARG MARIADB_IMAGE=mariadb:11.8.9@sha256:f16d7a344413e519dff518f27bdb221388f84b0d274c97c4fb5f2cb0dc1b34fa
+ARG MARIADB_IMAGE
 FROM ${MARIADB_IMAGE} AS mariadb-client
 
 # ================================
@@ -224,8 +225,8 @@ COPY --from=mariadb-client /usr/bin/mariadb-dump /usr/local/bin/mariadb-dump
 COPY --from=mariadb-client /usr/bin/mariadb /usr/local/bin/mariadb
 RUN ln -sf mariadb /usr/local/bin/mysql \
     && ln -sf mariadb-dump /usr/local/bin/mysqldump \
-    && mariadb --version | grep -q 'from 11.8.9-MariaDB' \
-    && mariadb-dump --version | grep -q 'from 11.8.9-MariaDB' \
+    && mariadb --version | grep -q 'from 11.8.10-MariaDB' \
+    && mariadb-dump --version | grep -q 'from 11.8.10-MariaDB' \
     && ! dpkg-query -W | grep -E '^(mariadb|libmariadb|mysql-common)'
 
 ARG MOODLE_VERSION

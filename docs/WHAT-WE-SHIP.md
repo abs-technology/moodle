@@ -23,7 +23,7 @@
 ## Not this product
 
 - Moodle plugins a customer installs after first boot
-- The MariaDB **server** (compose and VMs use `mariadb:11.8.9`; the image only has the client)
+- The MariaDB **server** (compose and VMs use `mariadb:11.8.10`; the image only has the client)
 - Official Moodle HQ security releases (we consume their tarball)
 - Already-deployed VMs. A new image tag does not roll those hosts.
 

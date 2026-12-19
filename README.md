@@ -4,11 +4,11 @@ Docker image `abstechnology/moodle-standard` for Moodle LMS. Moodle core is down
 
 | Pin | Value |
 |-----|--------|
-| Moodle | **5.3.0** |
-| Image | **`abstechnology/moodle-standard:5.3.0-r5`** |
-| PHP | **8.4.27** |
+| Moodle | **5.3.2** |
+| Image | **`abstechnology/moodle-standard:5.3.2`** |
+| PHP | **8.4.29** |
 | Base | **`debian:13-slim`** (digest in [`versions.lock`](versions.lock)) |
-| Compose database | **MariaDB 11.8.9** |
+| Compose database | **MariaDB 11.8.10** |
 
 [`versions.lock`](versions.lock) is the source of truth. Live VMs keep the image they were created with.
 
@@ -110,9 +110,9 @@ docker compose up -d
 <img src="https://img.shields.io/badge/Production-Ready-success?style=for-the-badge" alt="Production Ready"/>
 
 **Latest Technology Stack**
-- 🚀 **Moodle 5.3.0** - Current LTS pin (`5.3.0-r5` image, Debian 13)
+- 🚀 **Moodle 5.3.2** - Current LTS pin (`5.3.2` image, Debian 13)
 - 🐘 **PHP 8.4** - Performance boost
-- 🗄️ **MariaDB 11.8.9** - Compose database pin
+- 🗄️ **MariaDB 11.8.10** - Compose database pin
 - 🔒 **Security Hardened** - Non-root execution · Scout gate on push
 - ⚡ **OPcache Enabled** - 3x faster performance
 
@@ -228,9 +228,9 @@ docker compose up -d
 
 ## Supported Tags and Respective `Dockerfile` Links
 
-* [`5.3.0-r5`](https://github.com/abs-technology/moodle/blob/main/Dockerfile) — current image. `5.3.0`, `5.3.0-r1`, `5.3.0-r2`, `5.3.0-r3` and `5.3.0-r4` stay published. `latest` was not moved.
+* [`5.3.2`](https://github.com/abs-technology/moodle/blob/main/Dockerfile) — current image. `5.3.0`, `5.3.0-r1`, `5.3.0-r2`, `5.3.0-r3`, `5.3.0-r4` and `5.3.0-r5` stay published. `latest` was not moved.
 
-Pinned in [`versions.lock`](https://github.com/abs-technology/moodle/blob/main/versions.lock): Moodle **5.3.0** from [packaging.moodle.org stable503](https://packaging.moodle.org/stable503/moodle-5.3.tgz), PHP **8.4.27**, base **`debian:13-slim`**, Docker tag **`5.3.0-r5`**.
+Pinned in [`versions.lock`](https://github.com/abs-technology/moodle/blob/main/versions.lock): Moodle **5.3.2** from [packaging.moodle.org stable503](https://packaging.moodle.org/stable503/moodle-5.3.2.tgz), PHP **8.4.29**, base **`debian:13-slim`**, Docker tag **`5.3.2`**.
 
 Multi-arch Hub image (`linux/amd64` + `linux/arm64`) is published by GitHub Actions on tag `v<DOCKER_TAG>`. Laptop `make push` is break-glass. Default **`ATTESTATIONS=none`** on the Hub image (no provenance/SBOM attach) so Marketplace does not flag BuildKit Go CVEs. A separate SBOM file is attached to the GitHub Release. See [`docs/SECURITY-EXCEPTIONS.md`](docs/SECURITY-EXCEPTIONS.md), [`docs/RUNBOOK.md`](docs/RUNBOOK.md), and [`docs/SUPPORT-MATRIX.md`](docs/SUPPORT-MATRIX.md).
 
@@ -241,7 +241,7 @@ Multi-arch Hub image (`linux/amd64` + `linux/arm64`) is published by GitHub Acti
 The recommended way to get the ABS Technology Moodle Docker Image is to pull the prebuilt image from the Docker Hub Registry.
 
 ```console
-$ docker pull abstechnology/moodle-standard:5.3.0-r5
+$ docker pull abstechnology/moodle-standard:5.3.2
 ```
 
 ## How to Use This Image
@@ -278,7 +278,7 @@ $ docker run -d --name mariadb \
   --env MARIADB_DATABASE=moodle_db \
   --network moodle-network \
   --volume mariadb_data:/var/lib/mysql \
-  mariadb:11.8.9
+  mariadb:11.8.10
 ```
 
 #### Step 3: Create Volumes for Moodle Persistence and Launch the Container
@@ -299,7 +299,7 @@ $ docker run -d --name moodle \
   --network moodle-network \
   --volume moodle_data:/var/www/html \
   --volume moodledata_data:/var/www/moodledata \
-  abstechnology/moodle-standard:5.3.0-r5
+  abstechnology/moodle-standard:5.3.2
 ```
 
 Access your application at `http://localhost:8080` or `https://localhost:8443`.
@@ -354,7 +354,7 @@ proxy forwards the original `Host`. Load balancers must probe `/readyz`, never
 ```yaml
 services:
   mariadb:
-    image: mariadb:11.8.9
+    image: mariadb:11.8.10
     container_name: abs-mariadb
     restart: unless-stopped
     environment:
@@ -377,7 +377,7 @@ services:
       - moodle_network
 
   moodle:
-    image: abstechnology/moodle-standard:5.3.0-r5
+    image: abstechnology/moodle-standard:5.3.2
     container_name: abs-moodle
     restart: unless-stopped
     ports:
@@ -458,8 +458,8 @@ volumes:
 | Feature | Specification | Benefit |
 |---------|---------------|---------|
 | 🐘 **PHP Version** | 8.4 with OPcache | Current Moodle 5.3 runtime |
-| 🗄️ **Database** | MariaDB 11.8.9 (compose) | High-performance, MySQL-compatible |
-| 📦 **Image tag** | `5.3.0-r5` | Marketplace-oriented pin (see `versions.lock`) |
+| 🗄️ **Database** | MariaDB 11.8.10 (compose) | High-performance, MySQL-compatible |
+| 📦 **Image tag** | `5.3.2` | Marketplace-oriented pin (see `versions.lock`) |
 | 📁 **File Uploads** | Up to 2GB per file | Support large video/document uploads |
 | 🔄 **Cron Jobs** | Configurable (1-60 min) | Automated maintenance & notifications |
 
@@ -491,7 +491,7 @@ The image includes SSL support with self-signed certificates for development. Fo
 $ docker run -d --name moodle \
   -v /path/to/your/cert.pem:/etc/ssl/certs/server.crt \
   -v /path/to/your/key.pem:/etc/ssl/private/server.key \
-  abstechnology/moodle-standard:5.3.0-r5
+  abstechnology/moodle-standard:5.3.2
 ```
 
 ### Password Security

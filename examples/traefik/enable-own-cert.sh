@@ -110,7 +110,7 @@ moodle_image="$(
 mariadb_image="$(
     docker inspect abs-mariadb --format '{{.Config.Image}}' 2>/dev/null || true
 )"
-[[ -n "$mariadb_image" ]] || mariadb_image=mariadb:11.8.9
+[[ -n "$mariadb_image" ]] || mariadb_image=mariadb:11.8.10
 
 probe=/readyz
 if docker exec abs-moodle test -e /var/www/health/readyz.php 2>/dev/null ||

@@ -11,7 +11,7 @@ Do not open a public GitHub issue for an unfixed flaw.
 | High | 5 business days | Weekly |
 | Medium / Low | 10 business days | On the next image revision |
 
-We ship a new image revision (`5.3.0-rN`) rather than moving a published tag. `latest` is not retagged.
+We ship a new image revision (`5.3.2-rN`) rather than moving a published tag. `latest` is not retagged.
 
 ## What this repository is
 
